@@ -1,43 +1,5 @@
 # Penpot lint report
 
-Findings: 39 (HIGH 1, MEDIUM 38, LOW 0)
+Findings: 1 (HIGH 1, MEDIUM 0, LOW 0)
 
 - **HIGH** `contrast` User Profile Page / profile / light / label: #ffffff on #ffffff = 1.00:1 (<4.5:1) chars="Edit Profile"
-- **MEDIUM** `type-scale` User Profile Page / profile / light / bio: fontSize 13 not on M3 scale 11/12/14/16/18/20/22/24/28/32/36/44/48
-- **MEDIUM** `type-scale` User Profile Page / profile / dark / bio: fontSize 13 not on M3 scale 11/12/14/16/18/20/22/24/28/32/36/44/48
-- **MEDIUM** `touch-target` News Feed / news / light / like-btn: 64x32 below 48dp with no *target hit-rect covering it
-- **MEDIUM** `touch-target` News Feed / news / light / comment-btn: 64x32 below 48dp with no *target hit-rect covering it
-- **MEDIUM** `touch-target` News Feed / news / light / like-btn: 64x32 below 48dp with no *target hit-rect covering it
-- **MEDIUM** `touch-target` News Feed / news / light / comment-btn: 64x32 below 48dp with no *target hit-rect covering it
-- **MEDIUM** `touch-target` News Feed / news / light / like-btn: 64x32 below 48dp with no *target hit-rect covering it
-- **MEDIUM** `touch-target` News Feed / news / light / comment-btn: 64x32 below 48dp with no *target hit-rect covering it
-- **MEDIUM** `type-scale` News Feed / news / light / like-count: fontSize 13 not on M3 scale 11/12/14/16/18/20/22/24/28/32/36/44/48
-- **MEDIUM** `type-scale` News Feed / news / light / comment-count: fontSize 13 not on M3 scale 11/12/14/16/18/20/22/24/28/32/36/44/48
-- **MEDIUM** `type-scale` News Feed / news / light / like-count: fontSize 13 not on M3 scale 11/12/14/16/18/20/22/24/28/32/36/44/48
-- **MEDIUM** `type-scale` News Feed / news / light / comment-count: fontSize 13 not on M3 scale 11/12/14/16/18/20/22/24/28/32/36/44/48
-- **MEDIUM** `type-scale` News Feed / news / light / like-count: fontSize 13 not on M3 scale 11/12/14/16/18/20/22/24/28/32/36/44/48
-- **MEDIUM** `type-scale` News Feed / news / light / comment-count: fontSize 13 not on M3 scale 11/12/14/16/18/20/22/24/28/32/36/44/48
-- **MEDIUM** `touch-target` News Feed / news / dark / like-btn: 64x32 below 48dp with no *target hit-rect covering it
-- **MEDIUM** `touch-target` News Feed / news / dark / comment-btn: 64x32 below 48dp with no *target hit-rect covering it
-- **MEDIUM** `touch-target` News Feed / news / dark / like-btn: 64x32 below 48dp with no *target hit-rect covering it
-- **MEDIUM** `touch-target` News Feed / news / dark / comment-btn: 64x32 below 48dp with no *target hit-rect covering it
-- **MEDIUM** `touch-target` News Feed / news / dark / like-btn: 64x32 below 48dp with no *target hit-rect covering it
-- **MEDIUM** `touch-target` News Feed / news / dark / comment-btn: 64x32 below 48dp with no *target hit-rect covering it
-- **MEDIUM** `type-scale` News Feed / news / dark / like-count: fontSize 13 not on M3 scale 11/12/14/16/18/20/22/24/28/32/36/44/48
-- **MEDIUM** `type-scale` News Feed / news / dark / comment-count: fontSize 13 not on M3 scale 11/12/14/16/18/20/22/24/28/32/36/44/48
-- **MEDIUM** `type-scale` News Feed / news / dark / like-count: fontSize 13 not on M3 scale 11/12/14/16/18/20/22/24/28/32/36/44/48
-- **MEDIUM** `type-scale` News Feed / news / dark / comment-count: fontSize 13 not on M3 scale 11/12/14/16/18/20/22/24/28/32/36/44/48
-- **MEDIUM** `type-scale` News Feed / news / dark / like-count: fontSize 13 not on M3 scale 11/12/14/16/18/20/22/24/28/32/36/44/48
-- **MEDIUM** `type-scale` News Feed / news / dark / comment-count: fontSize 13 not on M3 scale 11/12/14/16/18/20/22/24/28/32/36/44/48
-- **MEDIUM** `touch-target` News Post / post / dark / chip-loc: 96x32 below 48dp with no *target hit-rect covering it
-- **MEDIUM** `touch-target` News Post / post / dark / chip-photo: 84x32 below 48dp with no *target hit-rect covering it
-- **MEDIUM** `touch-target` News Post / post / dark / like-btn: 64x28 below 48dp with no *target hit-rect covering it
-- **MEDIUM** `touch-target` News Post / post / dark / comment-btn: 64x28 below 48dp with no *target hit-rect covering it
-- **MEDIUM** `type-scale` News Post / post / dark / like-count: fontSize 13 not on M3 scale 11/12/14/16/18/20/22/24/28/32/36/44/48
-- **MEDIUM** `type-scale` News Post / post / dark / comment-count: fontSize 13 not on M3 scale 11/12/14/16/18/20/22/24/28/32/36/44/48
-- **MEDIUM** `touch-target` News Post / post / light / chip-loc: 96x32 below 48dp with no *target hit-rect covering it
-- **MEDIUM** `touch-target` News Post / post / light / chip-photo: 84x32 below 48dp with no *target hit-rect covering it
-- **MEDIUM** `touch-target` News Post / post / light / like-btn: 64x28 below 48dp with no *target hit-rect covering it
-- **MEDIUM** `touch-target` News Post / post / light / comment-btn: 64x28 below 48dp with no *target hit-rect covering it
-- **MEDIUM** `type-scale` News Post / post / light / like-count: fontSize 13 not on M3 scale 11/12/14/16/18/20/22/24/28/32/36/44/48
-- **MEDIUM** `type-scale` News Post / post / light / comment-count: fontSize 13 not on M3 scale 11/12/14/16/18/20/22/24/28/32/36/44/48
