@@ -87,3 +87,12 @@ Adding an element with `appendChild()` assumes it will appear on top of all sibl
 - **`shape.remove()` silently no-ops on page-root children** (shapes parented to `page.root`, not a board): reparent into a board with `appendChild` first, then remove. Verify with a separate read call.
 - **The plugin has NO auto-reconnect** (`ws.onclose` just nulls the socket; reconnect is the manual "Connect to MCP server" button). If the WS drops, ask the user to reload the Penpot tab and reconnect.
 - **MCP HTTP endpoint keeps the SSE stream open** after responding: plain `curl` hangs. Use `--max-time` and pipe through `head`, and expect files written inside the `penpot-penpot-mcp-1` container (copy out with `docker cp`).
+- **MCP server and Penpot editor versions must match**: a server built from a newer penpot tag than the running editor (e.g. develop=2.20 vs editor 2.19) closes the plugin WebSocket ~10s after connect with code 1008 "Connection initialization timed out" and every `execute_code` fails with "No Penpot sessions are connected". Pin the Dockerfile clone tag and the compose image defaults together (currently 2.19.3), and hard-reload the editor after a plugin rebuild (cached plugin bundles keep the old handshake).
+
+## Exports folder conventions
+
+- `exports/` root = **tracked visual baselines**: final per-board renders only, named `<page>-<variant>.png` (login/news/profile/post × light/dark). Update a baseline when that page's design changes; commit the refresh.
+- `exports/debug/` = **intermediate iteration renders and per-shape probes** (`*-before`, `*-fixed`, `-v2/-v3`, probes): local only, gitignored via `.gitignore`. Never commit these.
+- Workflow: export iterations to `exports/debug/`, look at them, and promote the verified current-state render to the root baseline with the canonical name.
+- Per-shape probes bypass the board-export cache (see pitfalls above); board renders may be cached, so don't trust a board PNG alone after edits.
+- `lint-report.md` (repo root) is tracked: regenerate with `node penpot_lint.js` after design changes and commit the refresh alongside the affected baselines.
