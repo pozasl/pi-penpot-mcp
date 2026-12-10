@@ -1,13 +1,7 @@
 # Penpot lint report
 
-Findings: 56 (HIGH 18, MEDIUM 38, LOW 0)
+Findings: 50 (HIGH 12, MEDIUM 38, LOW 0)
 
-- **HIGH** `contrast` Login Page / login / dark / label: #ffffff on #0d9488 = 3.74:1 (<4.5:1) chars="Sign in"
-- **HIGH** `contrast` Login Page / login / dark / label: #9ca3af on #2e4a53 = 3.72:1 (<4.5:1) chars="Password"
-- **HIGH** `contrast` Login Page / login / dark / label: #9ca3af on #2e4a53 = 3.72:1 (<4.5:1) chars="Email"
-- **HIGH** `contrast` Login Page / login / light / label: #ffffff on #0d9488 = 3.74:1 (<4.5:1) chars="Sign in"
-- **HIGH** `contrast` Login Page / login / light / label: #6b7280 on #f3f4f6 = 4.39:1 (<4.5:1) chars="Password"
-- **HIGH** `contrast` Login Page / login / light / label: #6b7280 on #f3f4f6 = 4.39:1 (<4.5:1) chars="Email"
 - **HIGH** `contrast` User Profile Page / profile / light / label: #0d9488 on #ffffff = 3.74:1 (<4.5:1) chars="Share Profile"
 - **HIGH** `contrast` User Profile Page / profile / light / label: #ffffff on #ffffff = 1.00:1 (<4.5:1) chars="Edit Profile"
 - **HIGH** `contrast` User Profile Page / profile / dark / label: #0d9488 on #243b43 = 3.15:1 (<4.5:1) chars="Share Profile"
