@@ -1,0 +1,84 @@
+# Verified field notes (this repo's Penpot MCP stack)
+
+All items below were reproduced and proven during design work on this file.
+"Verify" = confirmed via structural read and/or PNG export.
+
+## Pages & boards
+
+- **Page boards must be `penpot.createBoard()`**. A renamed `createRectangle()` is not
+  a parent: every `appendChild` silently no-ops and children stay on the page root
+  (creators insert into the CURRENT page root at creation time). Stray rectangles
+  named like boards at page root = this happened. `shape.remove()` also no-ops on
+  page-root children: reparent into a board first, then remove.
+- **`penpot.createPage(name)` ignores the name** → "Page 1"; set `.name` explicitly.
+  A page created via the API has no `root` until the editor registers it; if
+  `page.root` stays undefined after `openPage`, ask for an editor reload.
+- **`penpotUtils.getPages()` returns non-live descriptors**: `openPage(descriptor)`
+  is a no-op and `.root` stays undefined. Use `penpotUtils.getPageByName(name)` +
+  `penpot.openPage(page)` before touching `.root`.
+- **`penpotUtils.setParentXY(shape, x, y)` is PARENT-RELATIVE.** For a board at
+  (450,0) pass 40, not 490. Passing board-absolute coords silently misplaces the
+  shape by the board offset (happened twice to hit-rects). It can also no-op:
+  re-read in a separate call; if wrong, delete + recreate instead.
+- `width`/`height` are read-only → `resize(w, h)`. Rectangle corner radius is
+  `borderRadius` (not `radius`, which reads `undefined`).
+
+## Text
+
+- **`penpot.createText()` with no argument can return `null`** — always pass the
+  initial string: `penpot.createText("Post")`. Then set `.characters`, `.fontSize`,
+  `.fontWeight`, `.fills` explicitly; check `width`/`height` after
+  `penpot.waitForLayoutUpdate()` (auto-sizing is async; fresh texts read 1×1).
+- `resize()` on text sets `growType: "fixed"` — set back to `"auto-width"`/`"auto-height"`.
+- Text color lives in `fills[0].fillColor`; there is no `textColor`.
+- **Center text in chips/buttons with measured widths**: after layout settles,
+  `label.x = chip.x + (chip.width - label.width) / 2` (same for y). Guessed x
+  offsets leave labels visibly off-center; fix in the component main so all
+  instances inherit.
+
+## Z-order
+
+- Rectangles cannot be parents (`appendChild` no-ops); verify `shape.parent.name`.
+- Children array: index 0 = backmost, last = frontmost. `bringToFront()` appends to
+  the end (frontmost); `sendToBack()` moves to index 0.
+- **`insertChild(index, shape)` bulk reorder is unreliable** (produced exact reverse).
+  Rebuild order with `sendToBack()` called frontmost→backmost, then read back.
+- Instances appended to a board land **backmost**; if an opaque background overlaps
+  them, `bringToFront()` — or design so they don't overlap.
+- `bringToFront()` may not stick on first call inside component mains/instances
+  (label-behind-rect hides text in exports). Re-apply in a separate exec; for
+  `createComponent([rect, text])` mains the label can end up behind the rect
+  regardless of creation order — fix the main's order before instantiating.
+
+## Components & instances
+
+- `instance()` lives on the LibraryComponent from
+  `penpot.library.local.components.find(...)`; `component.instance()` returns a Shape.
+- **`createComponent` ignores names** → "Component 1"; set `.name` after.
+- **Do not instantiate in the same `execute_code` call as `createComponent`** —
+  mid-sync instances get corrupted overrides.
+- Component root boards carry a default white fill: clear with `root.fills = []` for
+  container-style components, or white slivers show on dark variants.
+- **Overrides have no dedicated API**: assigning `characters`/`fills` on instance
+  descendants IS the mechanism (Context7 `/penpot/penpot`). They sync slower than
+  board exports: confirm with a per-shape export of the node id, wait ~6-8s,
+  re-export the board, before concluding an override was lost.
+- **Some override paths never persist in this stack** (observed: `characters` on a
+  `profile button` instance label). Robust fallback: create a dedicated component
+  whose main already carries the wanted text/fill, so instances need no overrides.
+- `shape.remove()` can no-op on specific stubborn nodes (observed: a junk text
+  inside a nested board). Fallback: neutralize it (on-scale weight/size, move off
+  the board bounds) and let the lint exemption rules ignore off-board shapes.
+
+## Verification & sync
+
+- **Plugin→backend sync is delayed/batched**: created shapes can be absent from
+  exports for minutes and flush on editor reload/save. Never delete/recreate just
+  because one export misses them; per-shape export by child id is ground truth.
+- **Board-level `export_shape` can return cached PNGs** for previously exported ids;
+  per-shape child exports bypass the cache.
+- State reads lag one call; re-read separately or trust the export.
+- The plugin has NO auto-reconnect (`ws.onclose` nulls the socket); reconnect is the
+  manual "Connect to MCP server" button. WS drops → ask for editor reload + reconnect.
+- MCP HTTP keeps the SSE stream open: curl needs `--max-time` + `head`; export files
+  land inside `penpot-penpot-mcp-1` → `docker cp` them out.
