@@ -6,7 +6,7 @@ RUN apk add --no-cache git && npm install -g pnpm@12.3.4
 WORKDIR /app
 
 # Clone penpot repo and copy only mcp directory
-RUN git clone --depth 1 --branch develop https://github.com/penpot/penpot.git /tmp/penpot && \
+RUN git clone --depth 1 --branch 2.19.3 https://github.com/penpot/penpot.git /tmp/penpot && \
     cp -r /tmp/penpot/mcp/. . && rm -rf /tmp/penpot
 
 # Install dependencies for all workspaces

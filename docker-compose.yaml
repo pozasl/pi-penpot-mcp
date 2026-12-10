@@ -72,7 +72,7 @@ services:
   #     - "443:443"
 
   penpot-frontend:
-    image: "penpotapp/frontend:${PENPOT_VERSION:-latest}"
+    image: "penpotapp/frontend:${PENPOT_VERSION:-2.19.3}"
     restart: always
     ports:
       - 9001:8080
@@ -102,7 +102,7 @@ services:
       << : [*penpot-flags, *penpot-http-body-size]
 
   penpot-backend:
-    image: "penpotapp/backend:${PENPOT_VERSION:-latest}"
+    image: "penpotapp/backend:${PENPOT_VERSION:-2.19.3}"
     restart: always
 
     volumes:
@@ -191,7 +191,7 @@ services:
       PENPOT_SMTP_SSL: 0
 
   penpot-exporter:
-    image: "penpotapp/exporter:${PENPOT_VERSION:-latest}"
+    image: "penpotapp/exporter:${PENPOT_VERSION:-2.19.3}"
     restart: always
 
     depends_on:
