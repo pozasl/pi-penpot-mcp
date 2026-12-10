@@ -145,4 +145,8 @@ async function main() {
   }
 }
 
-main();
+if (require.main === module) {
+  main();
+}
+
+module.exports = { postToMcp, initialize, callTool, MCP_URL };
