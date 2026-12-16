@@ -25,6 +25,7 @@ disagrees, **this skill wins for this repo** (see field notes for the conflicts)
 1. Read `references/field-notes.md` (pitfalls by phase) — mandatory.
 2. Read `references/componentization-recipe.md` when touching components/instances.
 3. Read `references/m3-audit-checklist.md` when reviewing or restyling visuals.
+4. Read `references/layer-ordering.md` when creating/reordering boards, instances, or mains (z-order & file-structure conventions).
 4. Run the gate: `node penpot_lint.js` (writes `lint-report.md`). Treat every finding
    as a **candidate**: confirm with a per-shape or board `export_shape` before fixing.
    One known false-positive class: instance-child coordinate reads can miss the
