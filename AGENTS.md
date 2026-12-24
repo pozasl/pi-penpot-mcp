@@ -102,5 +102,6 @@ clean + baselines refreshed), remind the user to export a `.penpot`.
 - `exports/` root = **tracked visual baselines**: final per-board renders only, named `<page>-<variant>.png` (login/news/profile/post × light/dark). Update a baseline when that page's design changes; commit the refresh.
 - `exports/debug/` = **intermediate iteration renders and per-shape probes** (`*-before`, `*-fixed`, `-v2/-v3`, probes): local only, gitignored via `.gitignore`. Never commit these.
 - Workflow: export iterations to `exports/debug/`, look at them, and promote the verified current-state render to the root baseline with the canonical name.
+- `exports/volcanic/` = baselines for the second design file ("Volcanic UI" in project "Volcanic Design"): 4 pages × 3 formats, named `<page>-<format>.png` (login/news/profile/post × phone/tablet/pc). Update and commit the refresh when that design changes; intermediates still go to `exports/debug/`.
 - Per-shape probes bypass the board-export cache (see pitfalls above); board renders may be cached, so don't trust a board PNG alone after edits.
 - `lint-report.md` (repo root) is tracked: regenerate with `node penpot_lint.js` after design changes and commit the refresh alongside the affected baselines.

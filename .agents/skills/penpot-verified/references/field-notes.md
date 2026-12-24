@@ -69,6 +69,35 @@ All items below were reproduced and proven during design work on this file.
 - `shape.remove()` can no-op on specific stubborn nodes (observed: a junk text
   inside a nested board). Fallback: neutralize it (on-scale weight/size, move off
   the board bounds) and let the lint exemption rules ignore off-board shapes.
+- **Strays on the page root are the usual side effect of an aborted `execute_code`
+  ** (a shape created before the throw stays parented to `page.root`). Clean with
+  `penpot.root.children.find(c => c.name === ...)` → `appendChild` into a board →
+  `remove()`; reference equality `s.parent === penpot.root` fails (proxies), so
+  never search strays that way.
+
+## Building component mains (verified on the Volcanic build)
+
+- **Board-first recipe**: `createComponent([shapes])` computes the main bbox from
+  PRE-layout text sizes, and `resize()` on the main afterwards **scales its
+  children**. So: `createBoard()` → resize/position the board → `appendChild`
+  children with absolute coords → rename children on `mainInstance()` →
+  `createComponent([board])` → set `.name`. Never resize a main after appending.
+- **Font weights**: the file default font offers 200/300/400/600/700/900 — no 500.
+  For M3 medium text set `fontFamily = "Inter"` (Inter has 500) on every text node
+  BEFORE measuring/centering, and keep weights ≤500 (lint treats 700+ as HIGH).
+- **Hit-rects must cover RENDERED text width, not source width**: font substitution
+  changes metrics (Inter "Forgot password?" renders 119px vs the source font's
+  112px). Build, run `penpot_lint.js`, then widen `*target` rects to the measured
+  overflow (here 112→128) and re-lint to 0.
+- **`characters` overrides on instance descendants DO persist and render** (news
+  card user/time/content/counts, stat value/caption, login "Password"). Use them
+  for per-instance content; the old non-persistence note applies only to some
+  nodes — if an override visibly doesn't render after ~8s, fall back to a
+  dedicated component whose main carries the wanted text.
+- **Per-instance geometry overrides are also first-class**: resizing a header
+  instance per board works, but `constraintsHorizontal = "right"` does NOT follow
+  a resized instance — pin right-aligned children (icons) by absolute `.x`
+  per instance.
 
 ## Verification & sync
 
