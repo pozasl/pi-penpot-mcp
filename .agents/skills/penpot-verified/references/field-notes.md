@@ -98,6 +98,11 @@ All items below were reproduced and proven during design work on this file.
   instance per board works, but `constraintsHorizontal = "right"` does NOT follow
   a resized instance — pin right-aligned children (icons) by absolute `.x`
   per instance.
+- **Recompute content insets per board, never reuse the phone layout**: a 320dp
+  field/button inside a 360dp card sits at rel-20, but inside a 400dp tablet/pc
+  card the centered inset is rel-40 — copying phone offsets left every item 20px
+  off-center (caught visually on login tablet/pc; lint can't see centering).
+  Compute `inset = (card.width - content.width) / 2` per board and verify by export.
 
 ## Verification & sync
 
