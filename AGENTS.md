@@ -89,6 +89,14 @@ Adding an element with `appendChild()` assumes it will appear on top of all sibl
 - **MCP HTTP endpoint keeps the SSE stream open** after responding: plain `curl` hangs. Use `--max-time` and pipe through `head`, and expect files written inside the `penpot-penpot-mcp-1` container (copy out with `docker cp`).
 - **MCP server and Penpot editor versions must match**: a server built from a newer penpot tag than the running editor (e.g. develop=2.20 vs editor 2.19) closes the plugin WebSocket ~10s after connect with code 1008 "Connection initialization timed out" and every `execute_code` fails with "No Penpot sessions are connected". Pin the Dockerfile clone tag and the compose image defaults together (currently 2.19.3), and hard-reload the editor after a plugin rebuild (cached plugin bundles keep the old handshake).
 
+## Design backups
+
+Two layers, see `backups/README.md`: tracked milestone `.penpot` exports in
+`backups/` (produced manually from the UI — export is browser-side only, no
+backend RPC) at verified milestones, plus `pg_dump` to `/tmp` before upgrades
+or destructive ops (never committed). When a milestone is verified (lint
+clean + baselines refreshed), remind the user to export a `.penpot`.
+
 ## Exports folder conventions
 
 - `exports/` root = **tracked visual baselines**: final per-board renders only, named `<page>-<variant>.png` (login/news/profile/post × light/dark). Update a baseline when that page's design changes; commit the refresh.
