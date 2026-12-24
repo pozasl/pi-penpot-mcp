@@ -71,8 +71,8 @@ This repository includes examples of AI-generated designs:
 
 ## Configuration
 
-Environment variables are configured in `penpot.env`:
-- `PENPOT_SECRET_KEY` - Shared secret for authentication between services
+Environment variables are configured in `.env` (gitignored — copy `penpot.env.example` to `.env`):
+- `PENPOT_SECRET_KEY` - Shared secret for authentication between services (generate with `python3 -c "import secrets; print(secrets.token_urlsafe(64))"`)
 - Database and Redis connection settings
 
 ## Files
@@ -81,17 +81,27 @@ Environment variables are configured in `penpot.env`:
 - `Dockerfile.penpot-mcp` - MCP server container build
 - `Dockerfile.penpot-mcp-plugin` - Penpot plugin container build
 - `penpot_mcp_client.js` - Example MCP client implementation
-- `penpot.env` - Environment configuration
-- `Dockerfile.penpot-mcp` / `Dockerfile.penpot-mcp-plugin` - Fetch latest MCP source from [penpot/penpot](https://github.com/penpot/penpot) (develop branch, mcp/ directory) during build
+- `penpot.env.example` - Environment configuration template (real config lives in gitignored `.env`)
+- `Dockerfile.penpot-mcp` / `Dockerfile.penpot-mcp-plugin` - Build the MCP server and plugin from [penpot/penpot](https://github.com/penpot/penpot) at the pinned release tag (`2.20.0`, `--branch` in both Dockerfiles)
 
 ## Updating the MCP Server
 
-The Dockerfiles always fetch the latest develop branch. To rebuild with updates:
+The stack is pinned to a specific Penpot release: the `--branch` tag in both
+Dockerfiles **and** the `PENPOT_VERSION` defaults in `docker-compose.yaml`
+must match (a server built from a newer tag than the running editor closes
+the plugin WebSocket with code 1008 — see AGENTS.md). To upgrade:
+
+1. Bump the `--branch` tag in `Dockerfile.penpot-mcp` and
+   `Dockerfile.penpot-mcp-plugin`, and the `${PENPOT_VERSION:-...}` defaults
+   in `docker-compose.yaml`, to the same new tag.
+2. Back up the database first (`pg_dump`).
+3. Rebuild and restart:
 ```bash
 docker-compose build --no-cache penpot-mcp penpot-mcp-plugin
+docker-compose up -d
 ```
-
-To pin a specific version, edit the `--branch` parameter in both Dockerfiles.
+4. Hard-reload (or clear site data for) the Penpot editor tab, then reconnect
+   the MCP plugin — cached editor JS keeps the old handshake otherwise.
 
 ## Development Workflow
 
