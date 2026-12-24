@@ -67,3 +67,29 @@ container spec is 4dp (extra-small)** — documented deviation); 4dp extra-small
 Official: tonal surface elevation; post-update M3 uses dedicated surface-container
 roles instead of elevation tints. File: **no elevation, flat** (deliberate for a
 static spec); dark variant relies on surface-container roles, not shadows.
+
+## Volcanic UI file (reconciliation)
+
+Second design file (project "Volcanic Design"): same 4 pages × phone/tablet/pc.
+Palette mapped onto M3 roles: surface #1C1917 (obsidian), surface-container
+#292524 (basalt), primary #FB923C (lava) with on-primary #1C1917 (≈7.8:1),
+on-surface #FAFAF9, muted #A8A29E, body #D6D3D1, dark accent #9A3412,
+like pill #7F1D1D + count #FCA5A5, comment pill #334155 + count #CBD5E1,
+separator #57534E. All text Inter (default font has no 500), weights 400/500
+only. Audit pass (skill + lint) fixed three spec deltas: news-card radius 0→12
+(medium), chip labels 14/400→14/500 (label-large) re-centered with measured
+widths, input-field label y12→vertically centered (source carried y12; spec
+says centered-in-empty-field).
+
+Deliberate deviations (mirror the source file's shape language):
+- Button heights 48/56dp (spec 40dp); button labels 16/500 (spec label-large
+  14/500). Same documented deviations as the tropical file.
+- Text-field container radius 8dp (spec 4dp extra-small); static empty-state
+  label look (no populated mock).
+- Card radii: news card 12 (medium) ✓, composer card 12 ✓, login/profile card
+  28 (extra-large family) ✓. Flat elevation, no state layers (static spec).
+- Like/comment pills 64×28 r14 are custom icon pills mirroring the source, not
+  M3 chips (real chips: composer 84/96×32 r16 fully rounded, 14/500, 48dp
+  hit-rects ✓).
+- Stat value 18/500 off M3 type scale (stat-emphasis deviation; 18 is inside
+  the repo lint scale).
