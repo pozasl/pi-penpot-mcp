@@ -78,6 +78,16 @@ All items below were reproduced and proven during design work on this file.
 - **Board-level `export_shape` can return cached PNGs** for previously exported ids;
   per-shape child exports bypass the cache.
 - State reads lag one call; re-read separately or trust the export.
+- **`openPage` activation lags a call too**: `penpot.openPage(...)` reports the
+  PREVIOUS page as active for ~1s. Mutations land on the newly-opened page anyway,
+  but a rename/`fills` write issued in the SAME exec as `openPage` can fail with
+  "Cannot modify a page that is not currently active". Sleep ~1-2s between
+  `openPage` and the first mutation.
+- **z-order calls can no-op silently when the target page isn't the active page**:
+  `sendToBack()`/`bringToFront()` return success but change nothing if the page
+  containing the shape was never opened (only property writes like `name`/`fills`
+  raise the explicit error). Always `openPage` + wait before reordering, and verify
+  by re-reading `parent.children`.
 - The plugin has NO auto-reconnect (`ws.onclose` nulls the socket); reconnect is the
   manual "Connect to MCP server" button. WS drops → ask for editor reload + reconnect.
 - MCP HTTP keeps the SSE stream open: curl needs `--max-time` + `head`; export files
