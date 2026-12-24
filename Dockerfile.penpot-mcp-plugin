@@ -15,6 +15,12 @@ RUN pnpm install
 # Build all components (plugin is part of workspace)
 RUN pnpm run build
 
+# Extend the plugin manifest with project-management permissions so the MCP
+# agent can create/rename projects and files via penpotMgmt (upstream 2.20.0
+# ships without manage:projects/manage:teams). Deliberately NOT adding
+# manage:delete (destructive ops stay manual).
+RUN node -e "const fs=require('fs');const p='packages/plugin/dist/manifest.json';const m=JSON.parse(fs.readFileSync(p,'utf8'));for(const x of ['manage:projects','manage:teams']){if(!m.permissions.includes(x))m.permissions.push(x);}fs.writeFileSync(p,JSON.stringify(m,null,2)+'\n');console.log('manifest v'+m.version+' permissions:',m.permissions.join(', '));"
+
 # Production stage - lightweight nginx to serve static files
 FROM nginx:alpine
 
@@ -30,6 +36,7 @@ RUN echo 'server { \
     add_header Access-Control-Allow-Origin "*" always; \
     add_header Access-Control-Allow-Methods "GET, OPTIONS" always; \
     add_header Access-Control-Allow-Headers "*" always; \
+    add_header Cache-Control "no-store" always; \
     location / { \
         try_files $uri $uri/ =404; \
     } \
